@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 id="title">Hotel Booking System</h2>
+
+        <form id="bookingForm" action="/book" method="POST">
+
+            <label>Customer Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" onkeyup="checkName()" required>
+            <span id="nameError"></span>
+
+            <label>Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" onkeyup="validateEmail()" required>
+            <span id="emailError"></span>
+
+            <label>Room Type:</label>
+            <select id="roomType" name="roomType" onchange="calculateTotal()" required>
+                <option value="">Select Room</option>
+                <option value="1000">Standard (₹1000)</option>
+                <option value="2000">Deluxe (₹2000)</option>
+                <option value="3000">Suite (₹3000)</option>
+            </select>
+
+            <label>Number of Nights:</label>
+            <input type="number" id="nights" name="nights" min="1" oninput="calculateTotal()" required>
+
+            <label>Total Price:</label>
+            <input type="text" id="totalPrice" name="totalPrice" readonly>
+
+            <br>
+            <button type="submit">Book Now</button>
+            <button type="button" onclick="clearMessage()">Clear</button>
+
+        </form>
+
+        <div id="bookingMessage"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
